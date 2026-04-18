@@ -1,0 +1,19 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  username: postgres
+  password: L0g!n@123   # ← replace with your actual PostgreSQL password
+  host: localhost
+
+development:
+  <<: *default
+  database: login_app_development
+
+test:
+  <<: *default
+  database: login_app_test
+
+production:
+  <<: *default
+  database: login_app_production
